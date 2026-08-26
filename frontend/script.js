@@ -1,5 +1,3 @@
-
-
 //Para pegar uma api precisamos do url dela, como é uma api que eu mesmo criei(api local) eu pego o localhost, mas diferentes api externas tem diferentes urls
 const API_URL = 'http://localhost:3000/livros'
 
@@ -62,7 +60,7 @@ function mostrarLivros(livros){
             </td>
             <td>
             <button class="botao botao-editar" onclick="editarLivro(${livro.id})"> Editar </button>
-            <button class="botao botao-excluir" onclick="excluirLivro(${livro.id})"> Excluir </button>
+            <button class="botao botao-excluir" onclick="-(${livro.id})"> Excluir </button>
             </td>
 
             `
@@ -74,14 +72,10 @@ function mostrarLivros(livros){
 
 
 
-
-
-
 //FUNÇÂO POST
 async function cadastrarLivro(event) {
     
     event.preventDefault() //Impede que o formulario recarregue a pagina inteira
-
 
     //Pega o que o usuario digitou e guarda para colocar na api
     const livro = {
@@ -118,7 +112,6 @@ async function cadastrarLivro(event) {
     }catch(erro){
         mostrarMensagem(erro.message, 'erro')
     }
-
 }
 
 
